@@ -5,7 +5,8 @@
 }
 
 .feature,
-.secondary {
+.secondary,
+.project {
   min-width: 0;
 }
 
@@ -30,7 +31,8 @@
 }
 
 .featureCopy,
-.secondaryCopy {
+.secondaryCopy,
+.projectCopy {
   min-width: 0;
   color: var(--site-mist);
   font-size: .9375rem;
@@ -61,6 +63,44 @@
   font-size: clamp(1.25rem, 2.6vw, 1.75rem);
 }
 
+.project {
+  grid-column: 1 / -1;
+  padding-block: 1.25rem .25rem;
+  border-top: 1px solid #626979;
+}
+
+.project h3 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.projectCopy p {
+  max-width: 58ch;
+}
+
+.projectLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  margin-top: .4rem;
+  color: var(--site-champagne);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.projectLink:hover {
+  color: var(--site-frost);
+}
+
+.projectLink:active {
+  color: var(--site-mist);
+}
+
+.projectLink:focus-visible {
+  outline: 2px solid var(--site-frost);
+  outline-offset: 3px;
+}
+
 .subtitle {
   color: var(--site-frost);
   font-weight: 600;
@@ -72,14 +112,16 @@
 }
 
 @media (min-width: 35rem) and (max-width: 55.999rem) {
-  .secondary {
+  .secondary,
+  .project {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
     gap: 1.25rem;
   }
 
-  .secondaryCopy {
+  .secondaryCopy,
+  .projectCopy {
     padding-top: .25rem;
   }
 }

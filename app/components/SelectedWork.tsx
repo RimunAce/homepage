@@ -41,6 +41,21 @@ export default function SelectedWork() {
           <p>An internal system for tracking environmental compliance and reviewing reports on development projects.</p>
         </div>
       </article>
+      <article id="greenmiles" className={styles.project}>
+        <div className={styles.projectHeading}>
+          <h3>GreenMiles</h3>
+          <p className={styles.subtitle}>EcoCampus project</p>
+        </div>
+        <div className={styles.projectCopy}>
+          <p>
+            Tracks carbon emissions and savings, with optimized, safety-focused route planning
+            for UMS staff, students, and visitors.
+          </p>
+          <a className={styles.projectLink} href="https://greenmilesums.respire.my/">
+            Visit GreenMiles
+          </a>
+        </div>
+      </article>
     </div>
   );
 }
