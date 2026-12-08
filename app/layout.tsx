@@ -98,7 +98,7 @@ export default function RootLayout({
                 Skip to content
               </a>
 
-              <div className="relative min-h-screen bg-transparent">
+              <div id="top" className="relative min-h-screen bg-transparent">
                 <Background />
                 <div data-swarm-step><Header /></div>
                 <ErrorBoundary>
