@@ -47,7 +47,7 @@ Use a dark glass visual language throughout the main interface, taking its cues 
 
 One column, from the masthead through the footer. The masthead is type on the canvas: the name, Kasane, the four routes, and the Malaysian headline line. It is not a floating card.
 
-The opening is one frame, not two columns. Teto's portrait is the large left mass and runs to the left edge of the viewport on a wide screen. A solid slate plate overlaps its lower right and carries the headline, the owner's lines, and the old-site note, so the words stay on a flat surface and her face stays clear. The standing Teto cutout straddles the plate's right edge. On a phone the overlap is shallower to keep the face visible, and the cutout crosses the upper-right corner so only the heading shares its width. The body copy and links use the full plate below it.
+Teto's portrait spans the opening as a panorama, cropped around her eyes. A compact slate introduction overlaps the lower-left edge, with the standing Teto at its right. On phones the overlap is shallower and the cutout shares space only with the heading. A separate strip below holds the links to photos, anime and manga, and music, alongside the old-site note; the note sits below the links on narrow screens.
 
 Lately sits below the hero. A gallery photo spans the desktop spread alongside a dated diary note and a playlist sleeve. On phones the three pieces read in order as a single column. The spread uses real Appwrite content and each piece can load independently.
 

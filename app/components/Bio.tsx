@@ -15,38 +15,38 @@ export default function Bio() {
           alt="Kasane Teto portrait"
           width={960}
           height={960}
-          sizes="(max-width: 1023px) 100vw, 62vw"
+          sizes="(min-width: 1152px) 1088px, 100vw"
           priority
           fetchPriority="high"
           className="h-full w-full object-cover"
         />
       </figure>
       <div className={styles.plate}>
-        <div className={styles.plateCopy}>
+        <div>
           <div className={styles.companion}>
             <SafeImage
               src="https://syd.cloud.appwrite.io/v1/storage/buckets/gallery/files/teto/view?project=68f8d96a0021b0ae0895"
               alt="Kasane Teto standing beside the introduction"
-              width={348}
-              height={749}
-              sizes="(min-width: 1280px) 11.5rem, (min-width: 1024px) 10rem, clamp(4.25rem, 19vw, 5.5rem)"
-              className="h-auto w-full"
-              style={{ height: "auto" }}
+              fill
+              sizes="(min-width: 672px) 104px, 88px"
+              className="object-contain"
             />
           </div>
           <div className={styles.plateHeading}>
-            <p className={styles.who}>Kasane Teto, who lives here</p>
             <h1 className={styles.title}>Live, Love, Accept.</h1>
           </div>
           <p className={styles.voice}>
             Enjoyer of many, hater of none(?). Kasane Teto is the redhead who lives here.
           </p>
           <p className={styles.job}>{personDescription}</p>
-          <div className={styles.routes}>
+        </div>
+      </div>
+      <div className={styles.directory}>
+          <nav aria-label="Explore Respire’s homepage" className={styles.routes}>
             <Link href="/gallery" className={routeLink}>Photos</Link>
             <Link href="/anilist" className={routeLink}>Anime &amp; manga</Link>
             <Link href="/music" className={routeLink}>Music stays on</Link>
-          </div>
+          </nav>
           <p className={styles.note}>
             I rebuilt this place once. Then I rebuilt the rebuild. The old site is still up at{" "}
             <a
@@ -59,7 +59,6 @@ export default function Bio() {
             </a>
             .
           </p>
-        </div>
       </div>
     </section>
   );
