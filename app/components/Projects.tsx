@@ -1,64 +1,41 @@
-import { fetchProjects, type Project } from "@/app/lib/content";
+import { fetchProjects, type Project } from "../lib/content";
+import { releasesFor, repository } from "../lib/releases";
+import ProjectIndex from "./ProjectIndex";
 import SafeImage from "./SafeImage";
+import styles from "./journal.module.css";
 
-function splitProjects(projects: Project[]) {
-  const featured = projects.filter((p) => p.status !== "Archived");
-  const rest = projects.filter((p) => p.status === "Archived");
-  return { featured, rest };
+const calendar = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Kuala_Lumpur", day: "numeric", month: "short", year: "numeric",
+});
+
+function urlFor(link: string) {
+  return /^https?:\/\//i.test(link) && URL.canParse(link) ? new URL(link) : null;
 }
 
-function ArchivedProjects({ projects }: { projects: Project[] }) {
-  return (
-    <details className="pt-2">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center border-y border-white/10 py-2 text-sm text-[#aeb5c4] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-        Show {projects.length} archived {projects.length === 1 ? "project" : "projects"}
-      </summary>
-      <div className="mt-4">
-        {projects.map((project) => (
-          <ProjectRow key={project.title} project={project} />
-        ))}
-      </div>
-    </details>
-  );
-}
+function ArchivedProject({ project }: { project: Project }) {
+  const url = urlFor(project.link);
 
-function ProjectRow({ project }: { project: Project }) {
   return (
-    <article className={`grid gap-4 border-b border-white/10 py-6 ${project.thumbnail ? "sm:grid-cols-[7.5rem_minmax(0,1fr)]" : ""}`}>
-      {project.thumbnail && (
-        <div className="h-24 w-24 overflow-hidden rounded-lg border border-white/14 bg-[#151923] sm:h-28 sm:w-28">
+    <article className={styles.project}>
+      <div className={styles.title}>
+        {project.thumbnail && (
           <SafeImage
             src={project.thumbnail}
             alt=""
-            width={112}
-            height={112}
-            sizes="(max-width: 639px) 6rem, 7rem"
+            width={60}
+            height={60}
             fallbackLabel="No image"
-            className="h-full w-full object-cover"
+            className={styles.thumbnail}
           />
-        </div>
-      )}
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h3 className="font-display text-xl font-semibold leading-tight text-[#f2f3f6] sm:text-2xl">{project.title}</h3>
-          <span className={`text-xs ${project.status === "Active" ? "text-[#c9b780]" : "text-[#aeb5c4]"}`}>
-            {project.status}
-          </span>
-        </div>
-        <p className="mt-2 max-w-prose text-sm leading-relaxed text-[#aeb5c4]">{project.description}</p>
-        {project.tech.length > 0 && (
-          <p className="mt-2 text-xs text-[#aeb5c4]">{project.tech.join(", ")}</p>
         )}
-        {project.link && (
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 inline-flex min-h-11 items-center text-sm text-[#f2f3f6] underline decoration-white/35 underline-offset-4 hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            Visit {project.title}
-          </a>
-        )}
+        <div>
+          <h3>{project.title}</h3>
+          {url && <p className={styles.status}>{url.hostname}</p>}
+        </div>
+      </div>
+      <div className={styles.copy}>
+        {project.description && <p>{project.description}</p>}
+        {project.tech.length > 0 && <p className={styles.tools}>{project.tech.join(", ")}</p>}
       </div>
     </article>
   );
@@ -66,27 +43,52 @@ function ProjectRow({ project }: { project: Project }) {
 
 export default async function Projects() {
   const projects = await fetchProjects().catch(() => null);
-
   if (!projects) {
     return (
-      <div className="border border-[#d8b9a6]/60 bg-[#241e1b] p-4" role="alert">
-        <p className="text-sm font-mono text-white">Could not load projects right now. Try again later.</p>
-      </div>
+      <p className="status-message" role="alert">
+        I couldn’t load the project list. Try again later or{" "}
+        <a className={styles.github} href="https://github.com/RimunAce">browse GitHub</a>.
+      </p>
     );
   }
-
-  if (projects.length === 0) {
-    return <p className="text-sm text-[#aeb5c4]">No projects to show right now.</p>;
+  if (!projects.length) {
+    return <p className="status-message">I haven’t posted any projects here yet.</p>;
   }
-
-  const { featured, rest } = splitProjects(projects);
-
+  const current = projects.filter((project) => project.status !== "Archived");
+  const archived = projects.filter((project) => project.status === "Archived");
+  const releases = await releasesFor(current);
   return (
-    <div className="divide-y-0">
-      {featured.map((project) => (
-        <ProjectRow key={project.title} project={project} />
-      ))}
-      {rest.length > 0 && <ArchivedProjects projects={rest} />}
+    <div className={styles.list}>
+      {current.length > 0 && (
+        <ProjectIndex items={current.map(({ title, description, status, tech, link, thumbnail }) => {
+          const href = urlFor(link)?.href;
+          const release = releases.find(({ repo }) => repository(repo) === href);
+          const explain = title === "EXTRASAUCE" && description.startsWith("Imagine doing");
+          return {
+            title, status, tech, thumbnail, href,
+            description: explain ? `Share files for up to 24 hours. ${description}` : description,
+            featured: !!release && release === releases[0],
+            release: release ? `${href}/releases` : undefined,
+          };
+        })} />
+      )}
+      {archived.length > 0 && (
+        <details className="disclosure">
+          <summary>Archived projects ({archived.length})</summary>
+          {archived.map((project) => <ArchivedProject key={project.title} project={project} />)}
+        </details>
+      )}
+      {releases.length > 0 && (
+        <div className={styles.releases}>
+          <h3>Recently shipped</h3>
+          {releases.slice(0, 2).map(({ repo, tag, date }) => (
+            <a key={repo} href={`${repository(repo)}/releases/tag/${encodeURIComponent(tag)}`}>
+              <span>{current.find(p => p.link === repository(repo))?.title} {tag} <span aria-hidden="true">↗</span></span>
+              <time dateTime={date}>{calendar.format(new Date(date))}</time>
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

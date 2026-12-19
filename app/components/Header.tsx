@@ -1,64 +1,51 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { memo } from "react";
+import { useEffect, useState } from "react";
+import styles from "./home.module.css";
 
 const links = [
-  { href: "/", label: "Home" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/anilist", label: "AniList" },
-  { href: "/music", label: "Music" },
-] as const;
+  ["work", "Work"], ["projects", "Projects"], ["updates", "Diary"], ["webring", "Webring"],
+];
 
-function Header() {
-  const pathname = usePathname();
-  const wordmark = (
-    <>
-      Respire<span className="text-[#aeb5c4]">.my</span>
-    </>
-  );
+export default function Header() {
+  const [current, setCurrent] = useState("");
+
+  useEffect(() => {
+    const sections = links.map(([id]) => document.getElementById(id)).reverse();
+    function update() {
+      const threshold = Math.max(110, innerHeight * .34);
+      const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+      const section = atBottom ? sections[0] : sections.find((element) => element && element.getBoundingClientRect().top <= threshold);
+      setCurrent(section?.id ?? "");
+    }
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
 
   return (
-    <header className="relative z-10 pb-4 pt-5 sm:pt-6">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 sm:flex-row sm:items-end sm:justify-between sm:px-8">
-        <div className="min-w-0">
-          {pathname === "/" ? (
-            <p className="font-display text-[1.65rem] font-extrabold leading-none tracking-[-0.045em] text-[#f2f3f6]">
-              {wordmark}
-            </p>
-          ) : (
-            <Link
-              href="/"
-              className="inline-flex min-h-11 items-center font-display text-[1.65rem] font-extrabold leading-none tracking-[-0.045em] text-[#f2f3f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              {wordmark}
-            </Link>
-          )}
-          <p className="mt-1 font-mono text-xs text-[#aeb5c4]">Kasane</p>
-        </div>
-        <nav aria-label="Main navigation" className="flex flex-wrap gap-x-1">
-          {links.map((link) => {
-            const current = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={current ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center border-b-2 px-2.5 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
-                  current
-                    ? "border-[#f2f3f6] font-semibold text-[#f2f3f6]"
-                    : "border-transparent text-[#aeb5c4] hover:text-white"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+    <header className={styles.header} data-pinned={!!current}>
+      <div className={styles.bar}>
+        <a className={styles.brand} href="#top">Kasane</a>
+        <nav aria-label="Main" className={styles.nav}>
+          {links.map(([id, label]) => (
+            <a key={id} href={`#${id}`} aria-current={current === id ? "location" : undefined}>{label}</a>
+          ))}
         </nav>
+        <a href="#contact" className={styles.contact}>
+          Bother me
+          <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <path d="M2.5 2.5 13 13M3 13h10V3" />
+          </svg>
+        </a>
       </div>
     </header>
   );
 }
-
-export default memo(Header);

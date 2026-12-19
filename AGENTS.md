@@ -1,6 +1,6 @@
 # Agent notes
 
-Visual direction for this site is in `DESIGN.md`; product content and real capabilities are in `PRODUCT.md`. Follow the current dark glass direction in `DESIGN.md`, preserve real content/features, and do not revert to the former pink-retro styling.
+Visual direction for this site is in `DESIGN.md`; product content and real capabilities are in `PRODUCT.md`. Keep the dark portfolio composition, the licensed Teto plush and its credit, and the owner's real Appwrite content. Gallery, AniList and Music were retired by request.
 
 <!-- antislop:start -->
 ## antislop

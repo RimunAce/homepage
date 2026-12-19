@@ -4,68 +4,61 @@
 
 ## Platform
 
-web
+Web. The public address is [respire.my](https://respire.my/). The earlier site remains at [other.respire.my](https://other.respire.my/).
 
-## Users
+## Users and purpose
 
-Primary user is the owner themselves — Respire (handle: RimunAce). The site is a personal space: a place to express themselves and document life. Friends and casual visitors are a secondary audience; the owner has expressed the wish that it be easy for a friend to navigate (README).
+Respire (RimunAce) shares professional work, personal projects and diary entries here. Friends should be able to find an update or get in touch without exploring the whole portfolio. Preserve the owner’s wording and use the supplied screenshots and project descriptions. Do not invent outcomes, endorsements or statistics.
 
-## Product Purpose
+## Identity
 
-A personal homepage where Respire can be themselves online — sharing what they love (anime, music, development, photos, life updates) without the constraints of a professional template. Success means authentic self-expression: the site feels like the person, not like a generic portfolio or social profile.
+- Respire, Developer and Forester. Kasane is the name in the masthead.
+- Degree in Tropical Forestry (Technology & Industries). The owner supplied this wording and has not specified the institution or degree level. UMS is a project collaborator. Fieldwork and field photography are still ahead.
+- “Live, Love, Accept. Enjoyer of many, hater of none(?).”
+- GitHub [@RimunAce](https://github.com/RimunAce), Discord `respire`, email `hi@respire.my`.
+- The clock shows local time in Malaysia (`Asia/Kuala_Lumpur`). Select it to compare Malaysia with the visitor’s device time zone and preview lighting. The automatic schedule uses fixed Malaysian hours: morning starts at 06:00, afternoon at 11:00, evening at 17:00 and night at 20:00. Selecting “Malaysia time” or reloading restores automatic lighting. The clock refreshes on the minute and when the tab becomes visible.
 
-## Positioning
+## Content and behaviour
 
-A living personal "world" rather than a static portfolio: the page is wired to the owner's real services — a persistent music player, their live AniList anime/manga data, live Malaysian news headlines, and an ongoing diary of updates — all under a distinct persona (Respire / Kasane Teto). What a neighboring product could not truthfully copy is that authenticity: one person's real tastes and voice, with real-time data as the proof.
+- **Opening:** Drag the plush horizontally, use the turn buttons, or focus a control and press the left or right arrow key. Home restores the original view. Vertical touch gestures scroll the page. Turn Teto around and choose “Read tag” to enlarge the signature. Close or Escape returns to the same pose. The still remains visible while the model loads and if WebGL 2 or the GLB is unavailable.
+- **Terrain:** Hover to read approximate elevation. Click or tap to pin a point, then select it again to clear. The arrow keys move the marker, Shift increases the step, and Escape clears it. Select Mt Kinabalu for a closer relief, Western Sabah to return, or Contours to show 250 m intervals. Lighting changes preserve the marker. The UMS and Penampang links lead to GreenMiles and AQUAMS.
+- **Selected work:** `app/lib/work.ts` supplies the homepage and the three `/work/[slug]` pages. AQUAMS and the compliance system have local screenshots in `public/images/work/`. GreenMiles links to its public site. Each case study has a local `public/images/work/{slug}.jpg` for sharing. Retain the original `#aquams`, `#compliance-system` and `#greenmiles` links.
+- **Personal projects and diary:** The owner edits the `projects` and `updates` tables in Appwrite. Projects sort by ascending `sortKey`. The `Archived` disclosure shows former domains as text because those sites have gone offline. Updates sort by descending `sortKey`. Each section has its own empty and error messages. The homepage has a five-minute revalidation interval.
+- **Activity:** `app/lib/releases.ts` requests public GitHub releases for the active Appwrite projects in its list. It checks hourly with a 3.5 second timeout and keeps verified, dated release links as fallbacks. “Currently building” is the active project with the newest release, initially MEGU. The index opens on that project. “Recently shipped” shows the two most recent releases from different projects in Malaysian time. Update the saved tags and dates when adding a repository or refreshing the fallback.
+- **Malaysian headlines:** `/api/news` reads Bernama, The Star, Malay Mail, NST and FMT. The browser refreshes the feed every five minutes. If that fails it labels saved results or reports that headlines are unavailable. Visitors can advance manually. Reduced motion disables automatic rotation.
+- **Webring:** The [PAKB directory](https://github.com/xjunko/webrings) supplies the sites after `respy` in ring order. Each name and charm opens the same site. The directory refreshes hourly and has a local copy for outages. New members appear in the list automatically. If one of the three illustrated neighbours leaves, the directory stands alone so nobody sees a charm for a missing site.
+- **Contact:** Email and GitHub are links. Email and Discord have separate copy buttons and selectable text if clipboard access fails.
 
-## Operating Context
+Gallery, AniList and the Music Player have been retired. Their old paths temporarily redirect to `/` so existing bookmarks still work. Some project thumbnails still live in Appwrite’s `gallery` bucket. Keep those files and the owner’s original rows intact.
 
-- Live at `https://respire.my`; the previous version remains at `https://other.respire.my`.
-- Built with Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, NextUI; `bun` for development (`bun install`, `bun run dev`, port 3000).
-- Updates, projects, gallery, and music playlists load from Appwrite TablesDB (`homepage` database). Photos and playlist files are in the `gallery` Storage bucket. If Appwrite is unreachable, those sections show an empty or error state. There is no static JSON snapshot.
-- The owner updates content by editing rows in the Appwrite Console — keeping that burden low is part of how the site is maintained.
-- AniList username is `Reuzin`; data fetched from the AniList GraphQL endpoint with local caching (5 min).
-- Malaysian news headlines are aggregated server-side from trusted RSS feeds (Bernama, The Star, Malay Mail, NST, FMT). If that request fails, the ticker shows the last headlines saved in the browser, or says they are unavailable.
+## Contributions
 
-## Capabilities and Constraints
+Respire worked with government teams in Sabah to explore AI forecasts for school air quality in AQUAMS. The monitoring specialists built the equipment. The Environmental Protection Department work concerns reporting, analysis and archiving of environmental compliance records. At Universiti Malaysia Sabah, Respire contributed to GreenMiles with EcoCampus, including travel emissions calculations, safer route suggestions and the day and night system. Keep these team contributions distinct from the personal projects in Appwrite.
 
-Confirmed functionality:
+## Work preview sources
 
-- **Home** — Bio followed by drawers for diary updates, projects, and contact details.
-- **Gallery** — image grid with lightbox modal and preloading progress.
-- **AniList** — profile, stats (anime/manga), favorites, recent activities, and searchable/filterable/sortable anime & manga lists with graceful degradation to cached or partial data.
-- **Music player** — persistent across pages; playlist switching, progress bar, volume, track playlist, a visualizer, and a "Miku mode" easter egg (Teto/Miku playlist toggle).
-- **News ticker**: scrolling Malaysian news headlines with an "MY NEWS" label. If the feeds fail, it shows the last headlines saved in the browser, or says they are unavailable.
-- **Loading screen**, scroll banner, and a canvas background (grid + cursor glow) on the home shell.
+- **Relief:** [Mapzen Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/) accessed 19 December 2026. [Attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md): global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey, global ETOPO1 data from the U.S. National Oceanic and Atmospheric Administration. Western Sabah uses Terrarium zoom 11, x 1683 to 1687, y 988 to 991. Mount Kinabalu uses zoom 13, x 6746 to 6750, y 3955 to 3958. Both views exaggerate vertical relief. The markers identify the campus and the area of the air example. They do not identify individual schools. The heading uses contours derived from the same Kinabalu tiles.
+- **Air quality:** Adapted from the [Copernicus Atmosphere Monitoring Service global model](https://ads.atmosphere.copernicus.eu/datasets/cams-global-atmospheric-composition-forecasts) via [Open-Meteo](https://open-meteo.com/en/docs/air-quality-api), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Hourly series](https://air-quality-api.open-meteo.com/v1/air-quality?latitude=5.90&longitude=116.10&hourly=pm2_5&start_date=2026-11-25&end_date=2026-11-25&timezone=Asia%2FKuala_Lumpur), 25 November 2026 at 5.90° N, 116.10° E. Values are PM2.5 in µg/m³. The graph illustrates hourly model estimates. The AQUAMS screenshot separately shows its own index and running average.
+- **Campus:** [© OpenStreetMap contributors, ODbL](https://www.openstreetmap.org/copyright), via GreenMiles’ public [October 2026 path graph](https://greenmilesums.respire.my/data/ums-graph.json) and [places](https://greenmilesums.respire.my/data/ums-pois.geojson). `campus.webp` and the three simplified SVG lines are saved illustrations. Daytime walking edges use flag bit 1, with distance in metres. The routes follow the shortest distance on the largest connected walking network, from node 205 near the UMS Clock Tower to 3344 (Boat House), 6164 (Masjid UMS) or 6792 (EcoCampus Lake). Distances exclude the gaps from those nodes to the landmarks. Use the public GreenMiles app for directions.
 
-Constraints:
+## Model credit
 
-- Remote images are restricted to the allowlisted hosts in `next.config.js` (Appwrite storage, AniList CDNs, and the other hosts this page loads).
-- Config via env vars: `NEXT_PUBLIC_APPWRITE_ENDPOINT`, `NEXT_PUBLIC_APPWRITE_PROJECT_ID`, `NEXT_PUBLIC_APPWRITE_DATABASE_ID`, `NEXT_PUBLIC_APPWRITE_BUCKET_ID`, `NEXT_PUBLIC_ANILIST_USERNAME`, `NEXT_PUBLIC_ANILIST_ENDPOINT`.
-- Content is real and owned by the user; updates read as personal diary entries (undecided: how far the site should scale beyond a personal space).
+[Kasane Teto plush](https://sketchfab.com/3d-models/kasane-teto-plush-736f0bddd7b349c3a471e85ef7a6771f) by [MyAT](https://sketchfab.com/06romka0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site serves the original `public/kasane_teto_plush.glb` locally. Three.js supplies lighting, camera framing and a separate curved jacket tag using `public/images/signature.webp`. A few hair vertices extend above the visible tuft, so the viewer uses an explicit camera position. If the framing changes, refresh `public/images/teto.webp` and the social preview `public/images/respire.jpg` together. Keep the source, author, licence and modification credit in the footer.
 
-## Brand Commitments
+## Search and sharing
 
-Confirmed as binding by the owner:
+`app/lib/site-identity.ts` supplies the public origin, description and homepage `ProfilePage` JSON-LD. The main entity is Respire (`Person`), linked to the website and GitHub. Keep the profile on `/` only. Each case study has its own title, description, canonical URL and JPEG. Check the initial HTML for the Open Graph and Twitter tags so crawlers can read them without JavaScript. The homepage uses the evening render in `public/images/respire.jpg` at 1200 × 630. Check the sitemap and `public/llms.txt` when case studies change.
 
-- The name **Respire** (`RESPIRE`, `respire.my`).
-- The **Kasane Teto** redhead character as mascot/avatar, and the "KASANE" identity in the header.
-- Handles and contacts: GitHub `@RimunAce`, Discord `respire`, email `hi@respire.my`.
-- Persona tagline in metadata: "Live, Love, Accept. Enjoyer of many, hater of none(?)."
-- Self-described as "Developer and Forester."
-- The old site (`other.respire.my`) remains referenced as part of the history.
+## Development
 
-## Evidence on Hand
+Next.js 16, React 19, TypeScript, CSS Modules, Tailwind and Three.js. Use Bun to install dependencies and run `dev`, `lint` and `build`. See `.env.example` for `NEXT_PUBLIC_APPWRITE_ENDPOINT`, `NEXT_PUBLIC_APPWRITE_PROJECT_ID` and `NEXT_PUBLIC_APPWRITE_DATABASE_ID`. Check `next.config.js` when adding a new thumbnail host.
 
-- Diary updates, the project list, gallery photos, and playlists are rows in Appwrite TablesDB.
-- Gallery images, playlist audio, and the Teto portrait are files in the Appwrite `gallery` bucket.
-- Live external sources: AniList (user `Reuzin`) and Malaysian news RSS feeds.
-- No testimonials, case studies, press, or third-party claims exist; future work must not fabricate them.
+Keep projects, diary and footer in the initial static HTML. Streaming the project rows after the browser followed `#webring` left Chrome a full project list above the section. Check direct visits to `/#webring` as well as the header link.
 
-## Product Principles
+Use native links for case study returns to homepage fragments. In a Next.js 16.2.9 production build, the router appended the destination fragment to the cached `/#work`, producing `/#work#aquams`. Test the return from a visit that starts on `/#work` and check the resulting URL and scroll position.
 
-1. **Authenticity first.** The site exists so Respire can be themselves — real data, real voice, real tastes; never a polished mask.
-2. **Live over static.** Music, AniList, news, and updates should reflect reality. News and AniList may show the last cached copy when a request fails. Projects, updates, gallery, and playlists do not keep a snapshot: if Appwrite is down, those sections say so.
-3. **Personality is a feature.** Easter eggs, the Teto persona, humor, and playfulness are part of the product, not defects.
-4. **Low-maintenance for one person.** Content must stay easy to update (rows in the Appwrite Console); complexity should not grow faster than the desire to maintain it.
-5. **Easy for friends.** The site should be navigable and welcoming for a casual visitor (the owner's stated hope), not just the owner.
+`app/lib/daylight.ts` defines the schedule and 3D light presets. `LightingProvider` keeps the clock and preview separate. Colour filters on the wordmark and stills pair opposite hue rotations around the tint so the red hair stays red at night. Check the stills with WebGL disabled as well as the live render.
+
+`python scripts/relief.py [tile-cache]` uses NumPy, SciPy and Pillow. With an existing writable cache directory it reuses local tiles and fetches only missing ones. It writes the four shaded WebPs, a contour layer and a projected height PNG for each view under `public/images/work`. Keep the projection identical across layers. `Terrain.tsx` reads the visible slope from the 1000 × 610 PNG: 0 outside, 1 sea, codes 2 to 52 in 2 m steps from zero, then 20 m steps above 100 m. These samples are illustrative and approximate. The browser requests local assets only.
+
+The footer starts with `public/images/keyring.webp`. On hover-capable devices with motion enabled, Three.js loads near the footer and draws on input, lighting changes or resize. The still stays clickable on touch-only devices, with reduced motion or if WebGL 2 fails. When changing `app/lib/keyring.ts` or `app/lib/charm-art.ts`, render a fresh 1600 × 1120 transparent still at rest under the afternoon light and check the link outlines in `app/components/webring.module.css` against both poses. The camera uses an 800 × 560 frame.

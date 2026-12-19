@@ -1,65 +1,49 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import styles from "./site-footer.module.css";
 
-const valueLink =
-  "inline-flex min-h-11 items-center text-sm text-[#f2f3f6] underline decoration-white/35 underline-offset-4 hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+function CopyIcon() {
+  return (
+    <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.45" aria-hidden="true">
+      <rect x="7" y="7" width="10" height="11" rx="1.5" />
+      <path d="M12.5 4V3.5A1.5 1.5 0 0 0 11 2H4a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 4 13h.5" />
+    </svg>
+  );
+}
 
 export default function Contact() {
-  const [copyFeedback, setCopyFeedback] = useState<"idle" | "copied" | "failed">("idle");
-  const copiedTimer = useRef<number>(0);
+  const [feedback, setFeedback] = useState("");
+  const timer = useRef<number>(0);
 
-  useEffect(() => {
-    return () => window.clearTimeout(copiedTimer.current);
-  }, []);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  async function copyDiscord() {
+  async function copy(value: string) {
     try {
-      await navigator.clipboard.writeText("respire");
-      setCopyFeedback("copied");
-      window.clearTimeout(copiedTimer.current);
-      copiedTimer.current = window.setTimeout(() => setCopyFeedback("idle"), 2000);
+      await navigator.clipboard.writeText(value);
+      setFeedback(`Copied ${value}`);
     } catch {
-      setCopyFeedback("failed");
-      window.clearTimeout(copiedTimer.current);
-      copiedTimer.current = window.setTimeout(() => setCopyFeedback("idle"), 2000);
+      setFeedback(`Copy failed. Select ${value} to copy it.`);
     }
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setFeedback(""), 3500);
   }
 
   return (
-    <div className="pt-3">
-      <p className="max-w-prose text-sm leading-relaxed text-[#aeb5c4]">
-        Say hello. Collaborations and questions welcome.
-      </p>
-      <div className="mt-4 grid gap-2 sm:flex sm:flex-wrap sm:gap-6">
-        <div>
-          <p className="text-xs text-[#aeb5c4]">GitHub</p>
-          <a href="https://github.com/RimunAce" target="_blank" rel="noopener noreferrer" className={valueLink}>
-            @RimunAce
-          </a>
-        </div>
-        <div>
-          <p className="text-xs text-[#aeb5c4]">Discord</p>
-          <button
-            type="button"
-            onClick={copyDiscord}
-            className={`${valueLink} cursor-pointer border-0 bg-transparent px-0 font-[inherit]`}
-            aria-live="polite"
-          >
-            {copyFeedback === "copied"
-              ? "Copied respire"
-              : copyFeedback === "failed"
-                ? "Copy failed, use respire"
-                : "respire"}
-          </button>
-        </div>
-        <div>
-          <p className="text-xs text-[#aeb5c4]">Email</p>
-          <a href="mailto:hi@respire.my" className={valueLink}>
-            hi@respire.my
-          </a>
-        </div>
+    <div className={styles.channels}>
+      <a href="https://github.com/RimunAce" target="_blank" rel="noopener noreferrer">
+        GitHub <span>@RimunAce</span> <span aria-hidden="true">↗</span>
+      </a>
+      <div className={styles.discord}>
+        <p>Discord <span>respire</span></p>
+        <button type="button" onClick={() => copy("respire")} aria-label="Copy Discord username respire">
+          <CopyIcon />
+        </button>
       </div>
+      <button type="button" className={styles.copyMail} onClick={() => copy("hi@respire.my")}>
+        Copy email <CopyIcon />
+      </button>
+      <span role="status" className={styles.feedback}>{feedback}</span>
     </div>
   );
 }

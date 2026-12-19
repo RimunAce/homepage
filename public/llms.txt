@@ -1,16 +1,18 @@
 # Respire
 
-> Developer and Forester.
+> Developer and Forester with a degree in Tropical Forestry (Technology & Industries).
 
-[Home](https://respire.my/) · [GitHub (@RimunAce)](https://github.com/RimunAce) · [AniList (Reuzin)](https://anilist.co/user/Reuzin)
+[Home](https://respire.my/) · [GitHub (@RimunAce)](https://github.com/RimunAce) · [Diary](https://respire.my/#updates) · [Webring](https://respire.my/#webring)
 
 ## Selected Work
 
-- [AQUAMS](https://respire.my/#aquams): Air Quality Monitoring System in Schools.
-- [Compliance System](https://respire.my/#compliance-system): An internal system for tracking environmental compliance and reviewing reports on development projects.
+- [AQUAMS](https://respire.my/work/aquams): Respire explored AI forecasting for school air quality with government teams in Sabah. The interactive graph shows a historical model example for Penampang.
+- [Compliance System](https://respire.my/work/compliance-system): Reporting, analysis and archiving of environmental compliance records for the Environmental Protection Department.
+- [GreenMiles](https://respire.my/work/greenmiles): Respire contributed to emissions calculations, safer route suggestions and the day and night system with EcoCampus at Universiti Malaysia Sabah.
 
 ## Things I've Made
 
+- [VernierDNS](https://github.com/RimunAce/VernierDNS): A Windows app for comparing DNS resolvers and managing DNS over HTTPS.
 - [DeepSeek Chat Exporter](https://github.com/RimunAce/deepseek-chat-exporter): Browser extension for exporting DeepSeek chats as PDF or JSON.
 - [MEGU](https://github.com/RimunAce/megu): A Windows app for AniList with discovery, offline list sync, airing schedule and playback.
 - [l4d2-vscript-support](https://github.com/RimunAce/l4d2-vscript-support): VS Code language server for Left 4 Dead 2 VScript (Squirrel).

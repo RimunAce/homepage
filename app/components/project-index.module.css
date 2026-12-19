@@ -1,0 +1,219 @@
+.index {
+  display: grid;
+  border-top: 1px solid var(--rule);
+}
+
+.row {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  padding-block: .6rem;
+}
+
+.row h3 {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+}
+
+.choose, .disclose, .outbound {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  text-underline-offset: .2rem;
+}
+
+.choose, .disclose, .projectName {
+  width: 100%;
+  height: 100%;
+  font: 600 clamp(1.2rem, 3.65vw, 1.8rem)/1.2 var(--display);
+  letter-spacing: -.045em;
+}
+
+.choose, .projectName { display: none; }
+
+.disclose::before {
+  content: "+";
+  width: 1.3rem;
+  margin-right: .5rem;
+  color: var(--site-mist);
+  font-weight: 400;
+}
+
+.disclose[aria-expanded="true"]::before {
+  content: "−";
+  color: var(--accent);
+}
+
+.outbound {
+  justify-content: center;
+  font: 400 1.5rem/1 "DM Sans", sans-serif;
+  color: var(--site-mist);
+}
+
+.outbound span {
+  transition: transform .2s var(--ease-out);
+}
+
+.status, .tools {
+  font: 400 clamp(.78rem, .97vw, .88rem)/1.5 var(--mono);
+  color: var(--site-mist);
+}
+
+.status {
+  color: #f2c88e;
+}
+
+.preview {
+  display: none;
+  color: #d0d4df;
+  line-height: 1.5;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  text-wrap: pretty;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.item[data-open="true"] .preview { display: block; }
+.image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.8;
+  background: var(--site-slate);
+  border-radius: clamp(.65rem, 1.25vw, 1.25rem);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.image[data-icon="true"] {
+  background: radial-gradient(ellipse at center, #463621, #1c1915 85%);
+  padding-block: 4%;
+}
+
+.image > img, .image > span {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  font-size: 1rem;
+}
+
+.caption, .actions {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.caption .status {
+  color: var(--site-mist);
+  margin-bottom: .6rem;
+}
+
+.tools {
+  margin-top: .6rem;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--site-frost);
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: .22rem;
+}
+
+@media (min-width: 56rem) {
+  .index {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    column-gap: clamp(2.5rem, 6vw, 7rem);
+    padding-bottom: 2rem;
+    border-top: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .item { display: contents; }
+  .row { grid-column: 1; }
+  .item:first-child .row { border-top: 1px solid var(--rule); }
+  .disclose { display: none; }
+  .choose, .projectName {
+    display: flex;
+    font-size: clamp(1.4rem, 2.4vw, 2.5rem);
+  }
+  .choose { color: #c2c8d2; }
+  .choose[aria-pressed="true"] { color: var(--site-frost); }
+  .choose[aria-pressed="true"]::before {
+    content: "";
+    width: .3em;
+    height: .3em;
+    flex: none;
+    margin-right: .5em;
+    border-radius: 100%;
+    background: var(--accent);
+  }
+  .preview {
+    display: block;
+    grid-column: 2;
+    align-self: start;
+    padding-block: 0;
+    border-bottom: 0;
+  }
+  .preview {
+    visibility: hidden;
+    opacity: 0;
+  }
+  .item[data-selected="true"] .preview {
+    visibility: visible;
+    opacity: 1;
+  }
+  .caption {
+    justify-content: space-between;
+    margin-bottom: .6rem;
+  }
+  .caption .status { margin: 0; }
+  .projectName {
+    width: auto;
+    color: var(--site-frost);
+    font-size: clamp(1.4rem, 2vw, 2rem);
+  }
+}
+
+@media (min-width: 56rem) and (hover: hover) and (pointer: fine) {
+  .preview .image {
+    opacity: 0;
+  }
+  .item[data-selected="true"] .image {
+    opacity: 1;
+    transition: opacity .16s ease;
+  }
+  .index:focus-within .item .image {
+    transition: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .outbound:hover {
+    text-decoration: none;
+    color: var(--accent);
+  }
+  .outbound:hover span { transform: translate(2px, -2px); }
+  .actions a:hover { color: var(--accent); }
+  .choose:hover, .disclose:hover { text-decoration: none; }
+}
+
+@media (scripting: none) {
+  .index { display: block; }
+  .disclose { display: none; }
+  .choose { display: flex; pointer-events: none; }
+  .choose::before { display: none; }
+  .index .item .preview, .index .item .preview .image {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    padding-block: 1rem;
+  }
+}

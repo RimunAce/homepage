@@ -32,10 +32,10 @@ export default function SafeImage({
       <span
         role="img"
         aria-label={alt || fallbackLabel || "Image unavailable"}
-          className={`flex items-center justify-center bg-retro-gray px-1 text-center font-mono text-[10px] leading-tight text-[#f2f3f6] ${
+        className={`flex items-center justify-center bg-[#151923] px-1 text-center font-mono text-[10px] leading-tight text-[#f2f3f6] ${
           fill ? "absolute inset-0 h-full w-full" : ""
         } ${className ?? ""}`}
-        style={fill ? undefined : { width, height }}
+        style={fill || rest.sizes ? undefined : { width, height }}
       >
         {fallbackLabel}
       </span>
@@ -52,6 +52,7 @@ export default function SafeImage({
         alt={alt}
         width={fill ? undefined : typeof width === "number" ? width : undefined}
         height={fill ? undefined : typeof height === "number" ? height : undefined}
+        loading="lazy"
         className={`${fill ? "absolute inset-0 h-full w-full" : ""} ${className ?? ""}`}
         onError={() => setFailed(true)}
       />

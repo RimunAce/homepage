@@ -1,0 +1,216 @@
+.diary {
+  border-top: 1px solid var(--rule);
+}
+
+.list,
+.diary {
+  overflow-wrap: anywhere;
+}
+
+.project,
+.entry {
+  display: grid;
+  gap: 1rem;
+  padding-block: clamp(1.5rem, 3.25vw, 3rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.title {
+  display: flex;
+  gap: clamp(.9rem, 1.75vw, 2rem);
+  align-items: center;
+}
+
+.title .thumbnail {
+  width: clamp(3rem, 6vw, 3.75rem);
+  height: auto;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: .7rem;
+  object-fit: cover;
+}
+
+.title h3 {
+  font: 600 clamp(1.4rem, 2.1vw, 2.25rem)/1.18 var(--display);
+  letter-spacing: -.045em;
+}
+
+.copy {
+  align-self: center;
+  max-width: 64ch;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  color: #d0d4df;
+  text-wrap: pretty;
+}
+
+.tools, .stamp, .status {
+  font: 400 clamp(.78rem, .97vw, .88rem)/1.5 var(--mono);
+  color: var(--site-mist);
+}
+
+.tools {
+  margin-top: .7rem;
+}
+
+.github {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--site-frost);
+  text-decoration: underline;
+}
+
+.releases {
+  margin-top: clamp(2rem, 4vw, 4rem);
+  display: grid;
+  gap: .75rem 2.5rem;
+  align-items: baseline;
+}
+
+.releases h3 {
+  font: 600 clamp(1.6rem, 2.9vw, 3rem)/1.1 var(--display);
+  letter-spacing: -.045em;
+}
+
+.releases a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.25rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: .7rem;
+  min-height: 2.75rem;
+  font-size: clamp(1rem, 1.45vw, 1.35rem);
+  text-underline-offset: .25rem;
+}
+
+.releases time {
+  font: 400 .85rem/1.5 var(--mono);
+  color: var(--site-mist);
+}
+
+.entry p {
+  line-height: 1.6;
+  max-width: 57ch;
+  font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+  letter-spacing: -.015em;
+  white-space: pre-line;
+}
+
+.diary > .entry p {
+  font-size: clamp(1.5rem, 2.65vw, 2.8rem);
+  line-height: 1.28;
+  letter-spacing: -.035em;
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+
+.stamp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
+
+.stamp span {
+  color: var(--site-mist);
+}
+
+.diary > .entry .stamp {
+  color: var(--accent);
+}
+
+.news {
+  margin-top: 2rem;
+  display: grid;
+  min-height: 12rem;
+  align-items: center;
+  gap: .65rem 2rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1.25rem;
+  color: #c6cdd8;
+}
+
+.news h2 {
+  font-weight: 600;
+}
+
+.news a,
+.news button {
+  min-height: 2.75rem;
+  align-content: center;
+}
+
+.headlines {
+  display: grid;
+}
+
+.headlines a {
+  grid-area: 1 / 1;
+  overflow-wrap: anywhere;
+}
+
+.headlines a[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.news span, .news button {
+  color: var(--site-mist);
+  font-size: .9rem;
+}
+
+.news a span {
+  margin-right: .6rem;
+}
+
+.newsControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.newsControls button {
+  min-width: 3.5rem;
+  text-decoration: underline;
+  text-underline-offset: .28em;
+}
+
+@media (min-width: 56rem) {
+  .releases {
+    grid-template-columns: 1.1fr 1fr 1fr;
+  }
+  .releases a {
+    flex-direction: column;
+  }
+  .news {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    min-height: 6.5rem;
+  }
+}
+
+@media (min-width: 44rem) {
+  .entry {
+    grid-template-columns: 27% 1fr;
+  }
+
+  .stamp {
+    flex-direction: column;
+    padding-top: .4rem;
+  }
+}
+
+@media (min-width: 54rem) {
+  .project {
+    grid-template-columns: 39% 1fr;
+    column-gap: 5%;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .newsControls button:hover {
+    color: var(--site-frost);
+    text-decoration-thickness: 2px;
+  }
+  .releases a:hover {
+    color: var(--accent);
+  }
+}

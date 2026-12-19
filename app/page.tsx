@@ -1,40 +1,42 @@
 import Bio from "./components/Bio";
+import Header from "./components/Header";
+import { LightingProvider } from "./components/Lighting";
+import NewsTicker from "./components/NewsTicker";
 import Projects from "./components/Projects";
-import Contact from "./components/Contact";
-import HomeDrawer from "./components/HomeDrawer";
-import HomeLately from "./components/HomeLately";
 import SelectedWork from "./components/SelectedWork";
+import SiteFooter from "./components/SiteFooter";
 import Updates from "./components/Updates";
-import Webring from "./components/Webring";
+import { ErrorBoundary } from "./components/ErrorBoundary";
+import { profile } from "./lib/site-identity";
+
+export const revalidate = 300;
 
 export default function Home() {
   return (
-    <main
-      id="main-content"
-      tabIndex={-1}
-      className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-28 pt-6 text-[#f2f3f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-8 sm:pt-8"
-    >
-      <div data-swarm-step>
+    <LightingProvider>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }} />
+      <a href="#main-content" className="skip">Skip to content</a>
+      <Header />
+      <main id="main-content" tabIndex={-1}>
         <Bio />
-      </div>
-      <HomeLately />
-      <div className="mt-10 sm:mt-16">
-        <HomeDrawer id="updates" title="Diary" preview="Life and site notes">
-          <Updates />
-        </HomeDrawer>
-        <HomeDrawer id="projects" title="Things I've Made" preview="Projects and experiments">
-          <Projects />
-        </HomeDrawer>
-        <HomeDrawer id="work" title="Selected Work" preview="Projects I've worked on with others">
-          <SelectedWork />
-        </HomeDrawer>
-        <HomeDrawer id="contact" title="Bother Me" preview="GitHub, Discord and email">
-          <Contact />
-        </HomeDrawer>
-      </div>
-      <div className="mt-16 sm:mt-24">
-        <Webring />
-      </div>
-    </main>
+        <div className="wrap">
+          <section id="work" className="chapter" aria-labelledby="work-title">
+            <SelectedWork />
+          </section>
+          <section id="projects" className="chapter" aria-labelledby="projects-title">
+            <h2 id="projects-title" className="section-title">Things I’ve made</h2>
+            <Projects />
+          </section>
+          <section id="updates" className="chapter" aria-labelledby="diary-title">
+            <h2 id="diary-title" className="section-title">Diary</h2>
+            <Updates />
+          </section>
+          <ErrorBoundary>
+            <NewsTicker />
+          </ErrorBoundary>
+        </div>
+      </main>
+      <SiteFooter />
+    </LightingProvider>
   );
 }
