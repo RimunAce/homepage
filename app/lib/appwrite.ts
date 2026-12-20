@@ -10,6 +10,7 @@ export const APPWRITE_DATABASE_ID =
 export const TABLES = {
   updates: "updates",
   projects: "projects",
+  news: "news",
 } as const;
 
 let client: Client | null = null;

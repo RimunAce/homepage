@@ -62,6 +62,7 @@ export default function SafeImage({
   return (
     <Image
       {...rest}
+      unoptimized
       src={remoteSrc}
       alt={alt}
       fill={fill}
