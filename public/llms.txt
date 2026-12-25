@@ -12,6 +12,7 @@
 
 ## Things I've Made
 
+- [discord.blood](https://github.com/RimunAce/discord.blood): Discord API v10 library and bot runtime for Blood.
 - [VernierDNS](https://github.com/RimunAce/VernierDNS): A Windows app for comparing DNS resolvers and managing DNS over HTTPS.
 - [DeepSeek Chat Exporter](https://github.com/RimunAce/deepseek-chat-exporter): Browser extension for exporting DeepSeek chats as PDF or JSON.
 - [MEGU](https://github.com/RimunAce/megu): A Windows app for AniList with discovery, offline list sync, airing schedule and playback.

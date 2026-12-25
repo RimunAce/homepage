@@ -1,4 +1,5 @@
 const published = [
+  { repo: "discord.blood", tag: "v0.1.1", date: "2026-12-25T10:18:45Z" },
   { repo: "megu", tag: "v0.4.0", date: "2026-12-18T00:52:45Z" },
   { repo: "VernierDNS", tag: "v2.0.0", date: "2026-12-09T12:31:06Z" },
   { repo: "mcp-six-eyes", tag: "v1.2.1", date: "2026-08-26T16:15:27Z" },
